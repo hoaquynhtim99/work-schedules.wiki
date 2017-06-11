@@ -43,3 +43,13 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 DELETE FROM `nv4_config` WHERE `lang`='vi' AND `module`='work-schedules' AND `config_name` IN('display_element', 'display_location', 'display_host', 'display_note');
 DELETE FROM `nv4_config` WHERE `lang`='vi' AND `module`='work-schedules' AND `config_name` IN('require_element', 'require_location', 'require_host', 'require_note');
 ```
+
+### Di chuyển các cột
+
+```sql
+ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_content` `e_content` MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Nội dung sự kiện' AFTER `highlights`;
+ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_element` `e_element` MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Thành phần' AFTER `e_content`;
+ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_location` `e_location` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Địa điểm' AFTER `e_element`;
+ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_host` `e_host` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Chủ trì' AFTER `e_location`;
+ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_note` `e_note` MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Ghi chú' AFTER `e_host`;
+```
