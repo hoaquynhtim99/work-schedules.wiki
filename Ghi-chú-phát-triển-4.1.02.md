@@ -38,3 +38,8 @@ $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module,
 $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'require_host', '1')";
 $sql_create_module[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'require_note', '0')";
 ```
+
+```sql
+DELETE FROM `nv4_config` WHERE `lang`='vi' AND `module`='work-schedules' AND `config_name` IN('display_element', 'display_location', 'display_host', 'display_note');
+DELETE FROM `nv4_config` WHERE `lang`='vi' AND `module`='work-schedules' AND `config_name` IN('require_element', 'require_location', 'require_host', 'require_note');
+```
