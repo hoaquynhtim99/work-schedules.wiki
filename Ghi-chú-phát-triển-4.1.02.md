@@ -53,3 +53,7 @@ ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_location` `e_location` VARCHA
 ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_host` `e_host` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Chủ trì' AFTER `e_location`;
 ALTER TABLE `nv4_vi_work_schedules_rows` CHANGE `e_note` `e_note` MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Ghi chú' AFTER `e_host`;
 ```
+
+# Xóa funcs thừa
+
+edit.php
